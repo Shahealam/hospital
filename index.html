@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>India HealthCare | Demo Hospital Portal</title>
+<style>
+:root{--primary:#087ea4;--teal:#0d9488;--dark:#0f172a;--bg:#f1f7fa;--border:#dce7ed;--green:#16a34a;--yellow:#d97706;--red:#dc2626}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--dark)}
+.header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--border)}
+.nav{max-width:1300px;margin:auto;padding:15px 24px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.logo{font-weight:800;font-size:22px;color:var(--primary)}.nav-links{display:flex;gap:18px;align-items:center}.nav-links a{color:#475569;text-decoration:none;font-weight:600}
+button,.btn{border:0;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer}.primary{background:linear-gradient(135deg,var(--primary),var(--teal));color:#fff}.secondary{background:#e8f5f7;color:#07566f}.logout{background:#fff1f2;color:#b91c1c;border:1px solid #fecaca}
+.hero{padding:70px 20px;text-align:center;background:linear-gradient(135deg,#e7f8fb,#fff)}.hero h1{font-size:clamp(34px,5vw,58px);margin:0}.hero p{color:#64748b;font-size:18px}
+.search-box{max-width:1100px;margin:35px auto 0;background:#fff;padding:22px;border-radius:20px;box-shadow:0 10px 30px #00000012;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:left}
+.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:13px;font-weight:bold;color:#475569}select,input{padding:13px;border:1px solid var(--border);border-radius:10px;width:100%;font:inherit}
+.search-actions{grid-column:1/-1;text-align:center}.validation{display:none;color:var(--red);grid-column:1/-1;text-align:center}
+.section{max-width:1300px;margin:auto;padding:55px 20px}.dashboard{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.stat,.hospital-card,.filters,.map-panel,.near-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:0 6px 20px #0000000d}.stat strong{font-size:30px;display:block;margin-top:8px}
+.progress{height:14px;background:#e5e7eb;border-radius:20px;overflow:hidden}.bar{height:100%;width:72%;background:linear-gradient(90deg,var(--teal),var(--primary))}
+.results-layout{display:grid;grid-template-columns:240px 1fr 300px;gap:18px}.filters{height:max-content;position:sticky;top:80px}.filter-group{margin-bottom:15px}.hospital-list{display:flex;flex-direction:column;gap:15px}
+.hospital-top{display:flex;justify-content:space-between;gap:10px}.distance{background:#e8f5f7;padding:8px;border-radius:999px;height:max-content}.beds{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}.bed{background:#f8fafc;padding:12px;border-radius:10px}.bed span{display:block;font-size:12px;color:#64748b}.available{color:var(--green)}
+.status{display:inline-block;padding:7px 10px;border-radius:999px;font-size:12px;font-weight:bold}.Available{background:#dcfce7;color:#166534}.Limited{background:#fef3c7;color:#92400e}.Full{background:#fee2e2;color:#991b1b}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.fake-map{height:400px;border-radius:12px;position:relative;background:linear-gradient(115deg,transparent 48%,#ffffff99 49%,#ffffff99 51%,transparent 52%),#dbeafe;overflow:hidden}.marker{position:absolute;background:var(--red);color:#fff;border-radius:50%;width:42px;height:42px}.marker-info{margin-top:12px;padding:12px;background:#f8fafc;border-radius:10px}
+.nearby{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.empty{text-align:center;padding:50px;background:#fff;border:1px dashed #94a3b8;border-radius:16px}
+.details{display:none;max-width:1100px;margin:40px auto;padding:0 20px}.detail-card{background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--border)}.detail-hero{padding:40px;color:#fff;background:linear-gradient(135deg,var(--primary),var(--teal))}.detail-body{padding:25px}.detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.detail-box{background:#f8fafc;padding:14px;border-radius:10px}.detail-box span{display:block;color:#64748b;font-size:12px;margin-bottom:5px}
+.disclaimer{margin-top:20px;background:#fff7ed;color:#9a3412;padding:15px;border-left:4px solid #f97316;border-radius:8px}footer{background:#102a33;color:#dce7ed;padding:40px 20px;text-align:center;margin-top:40px}
+.login-page{min-height:100vh;display:none;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#e7f8fb,#fff)}.login-card{width:100%;max-width:420px;background:#fff;padding:35px;border-radius:22px;box-shadow:0 10px 30px #00000018}.login-card h1{text-align:center;color:var(--primary)}.login-error{display:none;background:#fee2e2;color:#991b1b;padding:10px;border-radius:8px;margin-top:12px}.demo{margin-top:20px;background:#f0fdfa;padding:15px;border-radius:10px}
+body.logged-out .header,body.logged-out main,body.logged-out footer{display:none}body.logged-out .login-page{display:flex}
+@media(max-width:900px){.search-box{grid-template-columns:repeat(2,1fr)}.dashboard{grid-template-columns:repeat(2,1fr)}.results-layout{grid-template-columns:1fr}.filters{position:static}.detail-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.nav-links a{display:none}.search-box,.dashboard,.nearby,.detail-grid{grid-template-columns:1fr}.beds{grid-template-columns:1fr}.hero{padding:50px 15px}.nav{padding:12px}.logout{padding:9px}.hospital-top{flex-direction:column}}
+</style>
+</head>
+<body class="logged-out">
+
+<section class="login-page" id="loginPage">
+  <div class="login-card">
+    <h1>✚ India HealthCare</h1>
+    <p style="text-align:center;color:#64748b">Demo Hospital Bed Availability Portal</p>
+    <form id="loginForm">
+      <div class="field"><label>Username</label><input id="username" data-testid="username-input" placeholder="Enter username"></div>
+      <div class="field" style="margin-top:14px"><label>Password</label><input type="password" id="password" data-testid="password-input" placeholder="Enter password"></div>
+      <div class="login-error" id="loginError" data-testid="login-error"></div>
+      <button class="primary" style="width:100%;margin-top:18px" data-testid="login-button">Login</button>
+    </form>
+    <div class="demo"><b>Demo Credentials</b><br>Username: <code>demo</code><br>Password: <code>demo123</code></div>
+  </div>
+</section>
+
+<header class="header"><div class="nav"><div class="logo">✚ India HealthCare</div><nav class="nav-links"><a href="#home">Home</a><a href="#search">Find Hospital</a><a href="#dashboard">Bed Availability</a><a href="#hospitals">Hospitals</a><button class="logout" id="logoutBtn" data-testid="logout-button">Logout</button></nav></div></header>
+
+<main>
+<section class="hero" id="home">
+<h1>Find Hospitals & Available Beds Near You</h1>
+<p>Check simulated hospital bed availability across India.</p>
+<div class="search-box" id="search">
+<div class="field"><label>State / Union Territory</label><select id="state" data-testid="state-dropdown"><option value="">Select State</option></select></div>
+<div class="field"><label>District</label><select id="district" data-testid="district-dropdown" disabled><option value="">Select District</option></select></div>
+<div class="field"><label>City / Area</label><select id="city"><option value="">Any City / Area</option><option>Central Area</option><option>North Zone</option><option>South Zone</option><option>East Zone</option><option>West Zone</option></select></div>
+<div class="field"><label>Hospital Type</label><select id="hospitalType"><option value="">Any Type</option><option>Government</option><option>Private</option><option>Multispeciality</option><option>General</option><option>Specialty</option></select></div>
+<div class="field"><label>Bed Type</label><select id="bedType"><option value="">Any Bed Type</option><option>General</option><option>ICU</option><option>Emergency</option><option>Private</option><option>Pediatric</option></select></div>
+<div class="field"><label>&nbsp;</label><button type="button" class="secondary" id="locationBtn">📍 Use My Location</button></div>
+<div class="validation" id="validationMessage">Please select both State and District.</div>
+<div class="search-actions"><button class="primary" id="searchBtn" data-testid="search-hospital">🔍 Find Hospitals</button></div>
+</div>
+</section>
+
+<section class="section" id="dashboard"><h2>Bed Availability Dashboard</h2><p>National-level simulated availability overview.</p>
+<div class="dashboard"><div class="stat">🏥<br><small>Total Hospitals</small><strong>128</strong></div><div class="stat">🛏️<br><small>Total Beds</small><strong>18,450</strong></div><div class="stat">🔴<br><small>Occupied Beds</small><strong>13,240</strong></div><div class="stat">🟢<br><small>Available Beds</small><strong>5,210</strong></div></div>
+<div class="stat" style="margin-top:20px"><b>Bed Occupancy — 72%</b><div class="progress" style="margin-top:12px"><div class="bar"></div></div><p>🟢 Plenty available &nbsp; 🟡 Limited availability &nbsp; 🔴 Almost full &nbsp; ⚪ Information unavailable</p></div>
+</section>
+
+<section class="section" id="hospitals"><h2>Hospitals</h2><p id="resultSummary">Search for a state and district to view hospitals.</p>
+<div class="results-layout">
+<aside class="filters"><h3>Filters</h3>
+<div class="filter-group"><label>Distance</label><select id="distanceFilter"><option value="">Any Distance</option><option value="5">Within 5 km</option><option value="10">Within 10 km</option><option value="25">Within 25 km</option><option value="50">Within 50 km</option></select></div>
+<div class="filter-group"><label>Hospital Type</label><select id="typeFilter"><option value="">All Types</option><option>Government</option><option>Private</option><option>Multispeciality</option><option>General</option><option>Specialty</option></select></div>
+<div class="filter-group"><label>Availability</label><select id="availabilityFilter"><option value="">All</option><option>Available</option><option>Limited</option><option>Full</option></select></div>
+<div class="filter-group"><label>Bed Type</label><select id="bedFilter"><option value="">Any Bed</option><option>General</option><option>ICU</option><option>Emergency</option><option>Private</option><option>Pediatric</option></select></div>
+<div class="filter-group"><label>Sort By</label><select id="sortFilter"><option value="nearest">Nearest</option><option value="available">Most Available Beds</option><option value="occupancy">Lowest Occupancy</option></select></div>
+<button class="secondary" style="width:100%" id="clearFilters">Clear Filters</button></aside>
+<div class="hospital-list" id="hospitalResults"><div class="empty"><h3>🏥 Find hospitals near you</h3><p>Select State and District, then click Find Hospitals.</p></div></div>
+<aside class="map-panel"><h3>Hospital Locations</h3><div class="fake-map"><button class="marker" style="top:20%;left:20%" data-marker="0">📍</button><button class="marker" style="top:55%;left:55%" data-marker="1">📍</button><button class="marker" style="top:30%;left:70%" data-marker="2">📍</button><button class="marker" style="top:72%;left:30%" data-marker="3">📍</button></div><div class="marker-info" id="markerInfo"><b>📍 Select a hospital marker</b><p>Demo hospital information will appear here.</p></div></aside>
+</div></section>
+
+<section class="section"><h2>Hospitals Near You</h2><div class="nearby"><div class="near-card"><b>NEAREST HOSPITAL</b><h3>City Care Multispeciality Hospital</h3><p>Distance: 1.8 km</p><p class="available">Available Beds: 32</p></div><div class="near-card"><b>SECOND NEAREST</b><h3>MetroLife Medical Centre</h3><p>Distance: 3.2 km</p><p class="available">Available Beds: 18</p></div></div></section>
+</main>
+
+<section class="details" id="hospitalDetails" data-testid="hospital-details"><button class="secondary" id="backToResults">← Back to Results</button><div class="detail-card"><div class="detail-hero"><span id="detailType"></span><h1 id="detailName"></h1><p id="detailLocation"></p></div><div class="detail-body"><h2>Hospital Information</h2><div class="detail-grid">
+<div class="detail-box"><span>Address</span><b id="detailAddress"></b></div><div class="detail-box"><span>Phone</span><b id="detailPhone"></b></div><div class="detail-box"><span>Email</span><b id="detailEmail"></b></div><div class="detail-box"><span>Total Beds</span><b id="detailTotalBeds"></b></div><div class="detail-box"><span>Available Beds</span><b class="available" id="detailAvailableBeds"></b></div><div class="detail-box"><span>Occupied Beds</span><b id="detailOccupiedBeds"></b></div><div class="detail-box"><span>ICU Availability</span><b id="detailIcu"></b></div><div class="detail-box"><span>Emergency Availability</span><b id="detailEmergency"></b></div><div class="detail-box"><span>General Ward</span><b id="detailGeneral"></b></div><div class="detail-box"><span>Private Rooms</span><b id="detailPrivate"></b></div><div class="detail-box"><span>Ambulance</span><b>Available</b></div><div class="detail-box"><span>Last Updated</span><b>18 Aug 2026, 05:30 PM</b></div>
+</div><div class="disclaimer"><b>Demo Disclaimer:</b> This website displays simulated hospital availability data. Please contact the hospital directly to confirm current availability.</div></div></div></section>
+
+<footer>India HealthCare — Demo Hospital Bed Availability Portal<br><small>Demo website. All hospitals and availability information are fictional and simulated.</small></footer>
+
+<script>
+const locations={
+"Andhra Pradesh":["Visakhapatnam","Vijayawada","Guntur"],"Arunachal Pradesh":["Itanagar","Tawang","Papum Pare"],"Assam":["Guwahati","Dibrugarh","Jorhat"],"Bihar":["Patna","Gaya","Muzaffarpur"],"Chhattisgarh":["Raipur","Bilaspur","Durg"],"Goa":["North Goa","South Goa","Panaji"],"Gujarat":["Ahmedabad","Surat","Vadodara"],"Haryana":["Gurugram","Faridabad","Hisar"],"Himachal Pradesh":["Shimla","Kangra","Mandi"],"Jharkhand":["Ranchi","Dhanbad","Jamshedpur"],"Karnataka":["Bengaluru","Mysuru","Hubballi"],"Kerala":["Thiruvananthapuram","Kochi","Kozhikode"],"Madhya Pradesh":["Bhopal","Indore","Jabalpur"],"Maharashtra":["Mumbai","Pune","Nagpur"],"Manipur":["Imphal East","Imphal West","Bishnupur"],"Meghalaya":["Shillong","East Khasi Hills","West Garo Hills"],"Mizoram":["Aizawl","Lunglei","Champhai"],"Nagaland":["Kohima","Dimapur","Mokokchung"],"Odisha":["Bhubaneswar","Cuttack","Puri"],"Punjab":["Ludhiana","Amritsar","Jalandhar"],"Rajasthan":["Jaipur","Jodhpur","Udaipur"],"Sikkim":["Gangtok","Namchi","Pakyong"],"Tamil Nadu":["Chennai","Coimbatore","Madurai"],"Telangana":["Hyderabad","Warangal","Karimnagar"],"Tripura":["Agartala","West Tripura","Sepahijala"],"Uttar Pradesh":["Agra","Aligarh","Ayodhya","Azamgarh","Bareilly","Ghaziabad","Gorakhpur","Kanpur Nagar","Lucknow","Meerut","Noida / Gautam Buddha Nagar","Prayagraj","Varanasi","Mathura","Moradabad","Saharanpur","Jhansi","Rampur","Sitapur"],"Uttarakhand":["Dehradun","Haridwar","Nainital"],"West Bengal":["Kolkata","Darjeeling","Howrah"],"Andaman and Nicobar Islands":["Port Blair","South Andaman"],"Chandigarh":["Chandigarh"],"Dadra and Nagar Haveli and Daman and Diu":["Dadra and Nagar Haveli","Daman","Diu"],"Delhi":["Central Delhi","East Delhi","North Delhi","South Delhi","West Delhi"],"Jammu and Kashmir":["Jammu","Srinagar","Anantnag"],"Ladakh":["Leh","Kargil"],"Lakshadweep":["Kavaratti","Agatti"],"Puducherry":["Puducherry","Karaikal","Mahe"]};
+
+const prefixes=["City Care","MetroLife","HealthBridge","Green Valley","WellSpring","Sunrise","PrimeCare","LifePoint","Unity","Harmony","MedVista","BlueCross","SilverLine","CareNest","HopeWell"];
+const suffixes=["Multispeciality Hospital","Medical Centre","General Hospital","Specialty Hospital","Healthcare Institute"];
+const types=["Government","Private","Multispeciality","General","Specialty"];
+const hospitals=[];let id=1;
+Object.entries(locations).forEach(([state,ds])=>ds.forEach(district=>{for(let i=0;i<2;i++){let total=100+(id*37)%351,occ=Math.floor(total*(.45+(id*13)%45/100)),avail=Math.max(0,total-occ),icu=Math.max(10,Math.floor(total*.16)),avI=Math.min(icu,Math.max(0,Math.floor(avail*.18))),em=Math.max(8,Math.floor(total*.1)),avE=Math.min(em,Math.max(0,Math.floor(avail*.12))),ratio=avail/total,status=ratio<=.05?"Full":ratio<=.15?"Limited":"Available";hospitals.push({id,name:prefixes[id%prefixes.length]+" "+suffixes[id%suffixes.length],state,district,city:["Central Area","North Zone","South Zone","East Zone","West Zone"][id%5],type:types[id%types.length],totalBeds:total,occupiedBeds:occ,availableBeds:avail,totalICU:icu,availableICU:avI,totalEmergency:em,availableEmergency:avE,generalAvailable:Math.floor(avail*.55),privateAvailable:Math.floor(avail*.2),distance:+(1+(id*2.37)%48).toFixed(1),availabilityStatus:status,address:`${100+id}, ${district} Healthcare Road, ${district}, ${state}`,phone:`+91 1800 ${String(100000+id).slice(-6)}`,email:`info${id}@demohealth.in`});id++}}));
+
+const state=document.getElementById("state"),district=document.getElementById("district"),results=document.getElementById("hospitalResults");Object.keys(locations).sort().forEach(s=>state.add(new Option(s,s)));
+state.onchange=()=>{district.innerHTML='<option value="">Select District</option>';district.disabled=!state.value;if(state.value)locations[state.value].forEach(d=>district.add(new Option(d,d)))};
+let current=[];
+document.getElementById("searchBtn").onclick=()=>{if(!state.value||!district.value){document.getElementById("validationMessage").style.display="block";return}document.getElementById("validationMessage").style.display="none";let city=document.getElementById("city").value,type=document.getElementById("hospitalType").value;current=hospitals.filter(h=>h.state===state.value&&h.district===district.value&&(!city||h.city===city)&&(!type||h.type===type));applyFilters();document.getElementById("hospitals").scrollIntoView({behavior:"smooth"})};
+["distanceFilter","typeFilter","availabilityFilter","bedFilter","sortFilter"].forEach(x=>document.getElementById(x).onchange=applyFilters);
+function applyFilters(){let r=[...current],d=+document.getElementById("distanceFilter").value,t=document.getElementById("typeFilter").value,a=document.getElementById("availabilityFilter").value,b=document.getElementById("bedFilter").value,s=document.getElementById("sortFilter").value;if(d)r=r.filter(h=>h.distance<=d);if(t)r=r.filter(h=>h.type===t);if(a)r=r.filter(h=>h.availabilityStatus===a);if(b)r=r.filter(h=>b==="ICU"?h.availableICU>0:b==="Emergency"?h.availableEmergency>0:b==="Private"?h.privateAvailable>0:h.availableBeds>0);if(s==="nearest")r.sort((x,y)=>x.distance-y.distance);if(s==="available")r.sort((x,y)=>y.availableBeds-x.availableBeds);if(s==="occupancy")r.sort((x,y)=>x.occupiedBeds/x.totalBeds-y.occupiedBeds/y.totalBeds);render(r)}
+function render(r){results.innerHTML="";document.getElementById("resultSummary").textContent=r.length?`${r.length} hospital(s) found. All data is simulated.`:"No hospitals match your filters.";if(!r.length){results.innerHTML='<div class="empty"><h3>No hospitals found</h3><p>Try changing your location or search filters.</p><button class="secondary" onclick="clearAllFilters()">Clear Filters</button></div>';return}r.forEach(h=>{let e=document.createElement("article");e.className="hospital-card";e.dataset.testid="hospital-card";e.innerHTML=`<div class="hospital-top"><div><h3>${h.name}</h3><p>📍 ${h.district}, ${h.state}<br><small>${h.type}</small></p></div><div class="distance">${h.distance} km away</div></div><div class="beds"><div class="bed"><span>Total Beds</span><b>${h.totalBeds}</b></div><div class="bed"><span>Occupied</span><b>${h.occupiedBeds}</b></div><div class="bed"><span>Available</span><b class="available" data-testid="available-beds">${h.availableBeds}</b></div></div><p>ICU: ${h.availableICU}/${h.totalICU} available | Emergency: ${h.availableEmergency} available</p><span class="status ${h.availabilityStatus}">${h.availabilityStatus==="Available"?"🟢 Beds Available":h.availabilityStatus==="Limited"?"🟡 Limited":"🔴 Currently Full"}</span><div class="actions" style="margin-top:15px"><button class="primary" onclick="openDetails(${h.id})">View Details</button><button class="secondary" onclick="alert('Demo directions to ${h.name}')">Get Directions</button><button class="secondary" onclick="alert('Demo call: ${h.phone}')">Call Hospital</button></div>`;results.appendChild(e)})}
+function clearAllFilters(){["distanceFilter","typeFilter","availabilityFilter","bedFilter"].forEach(x=>document.getElementById(x).value="");document.getElementById("sortFilter").value="nearest";applyFilters()}
+document.getElementById("clearFilters").onclick=clearAllFilters;
+function openDetails(i){let h=hospitals.find(x=>x.id===i);document.querySelector("main").style.display="none";let d=document.getElementById("hospitalDetails");d.style.display="block";document.getElementById("detailType").textContent=h.type;document.getElementById("detailName").textContent=h.name;document.getElementById("detailLocation").textContent=`${h.district}, ${h.state}`;for(const [k,v] of Object.entries({detailAddress:h.address,detailPhone:h.phone,detailEmail:h.email,detailTotalBeds:h.totalBeds,detailAvailableBeds:h.availableBeds,detailOccupiedBeds:h.occupiedBeds,detailIcu:`${h.availableICU}/${h.totalICU} available`,detailEmergency:`${h.availableEmergency} available`,detailGeneral:`${h.generalAvailable} available`,detailPrivate:`${h.privateAvailable} available`}))document.getElementById(k).textContent=v;window.scrollTo(0,0)}
+document.getElementById("backToResults").onclick=()=>{document.getElementById("hospitalDetails").style.display="none";document.querySelector("main").style.display="block";document.getElementById("hospitals").scrollIntoView()};
+document.querySelectorAll(".marker").forEach(m=>m.onclick=()=>{let h=current[+m.dataset.marker]||hospitals[+m.dataset.marker];document.getElementById("markerInfo").innerHTML=`<b>${h.name}</b><p>${h.distance} km away</p><p>Available Beds: <b class="available">${h.availableBeds}</b></p><button class="primary" onclick="openDetails(${h.id})">View Hospital</button>`});
+document.getElementById("locationBtn").onclick=()=>{state.value="Delhi";state.dispatchEvent(new Event("change"));district.value="Central Delhi";alert("Demo location selected: Central Delhi")};
+const loginForm=document.getElementById("loginForm"),loginError=document.getElementById("loginError");
+function checkLogin(){document.body.classList.toggle("logged-out",sessionStorage.getItem("indiaHealthcareLoggedIn")!=="true")}
+loginForm.onsubmit=e=>{e.preventDefault();let u=username.value.trim(),p=password.value.trim();if(u==="demo"&&p==="demo123"){sessionStorage.setItem("indiaHealthcareLoggedIn","true");checkLogin();loginError.style.display="none"}else{loginError.textContent=!u||!p?"Please enter username and password.":"Invalid credentials. Use demo / demo123.";loginError.style.display="block"}};
+document.getElementById("logoutBtn").onclick=()=>{sessionStorage.removeItem("indiaHealthcareLoggedIn");checkLogin();window.scrollTo(0,0)};
+checkLogin();
+console.log(`QA Demo Ready: ${hospitals.length} fictional hospitals loaded.`);
+</script>
+</body>
+</html>
